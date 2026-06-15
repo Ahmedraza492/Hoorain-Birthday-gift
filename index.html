@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Hoorain ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ff6b9d,#ffb6c1,#ffd1dc);
+height:100vh;
+color:white;
+}
+
+.hidden{
+display:none;
+}
+
+
+
+#countdownScreen{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+background:linear-gradient(135deg,#ff4b91,#ff8fb1);
+}
+
+#countdownScreen h1{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+#countdown{
+font-size:2rem;
+font-weight:bold;
+background:rgba(255,255,255,.15);
+padding:20px 40px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+}
+
+.lock-msg{
+margin-top:20px;
+font-size:1.1rem;
+}
+
+
+
+#mainSite{
+position:absolute;
+width:100%;
+height:100vh;
+display:none;
+}
+
+
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+color:#ec0c75;
+font-size:20px;
+animation:floatHeart 5s linear infinite;
+}
+
+@keyframes floatHeart{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:0.3;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+
+
+
+.intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.intro h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.intro p{
+font-size:1.2rem;
+max-width:700px;
+}
+
+.start-btn{
+margin-top:30px;
+padding:15px 40px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff4b91;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.start-btn:hover{
+transform:scale(1.1);
+}
+
+
+
+#sliderSection{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.slide{
+display:none;
+text-align:center;
+animation:fade .8s ease;
+}
+
+.slide.active{
+display:block;
+}
+
+.slide img{
+width:340px;
+height:450px;
+object-fit:cover;
+border-radius:25px;
+border:5px solid white;
+box-shadow:0 10px 40px rgba(0,0,0,.3);
+}
+
+.slide h2{
+margin-top:20px;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.9);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.next-btn{
+margin-top:25px;
+padding:14px 35px;
+border:none;
+border-radius:40px;
+background:white;
+color:#ff4b91;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+
+
+#giftSection{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+
+.gift-box{
+font-size:120px;
+cursor:pointer;
+animation:shake 1s infinite;
+}
+
+@keyframes shake{
+0%,100%{
+transform:rotate(0deg);
+}
+25%{
+transform:rotate(5deg);
+}
+75%{
+transform:rotate(-5deg);
+}
+}
+
+.gift-text{
+margin-top:20px;
+font-size:2rem;
+}
+
+
+
+#wishSection{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+#wishSection h1{
+font-size:4rem;
+margin-bottom:20px;
+}
+
+#wishMessage{
+max-width:800px;
+font-size:1.4rem;
+line-height:2;
+min-height:150px;
+}
+
+.credit{
+margin-top:40px;
+font-size:1.2rem;
+}
+
+
+
+.balloon{
+position:absolute;
+bottom:-100px;
+width:60px;
+height:80px;
+border-radius:50%;
+animation:fly 1s linear infinite;
+}
+
+@keyframes fly{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(-120vh);
+}
+}
+
+
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-20px);
+}
+100%{
+transform:translateY(100vh);
+}
+}
+
+
+
+.music-btn{
+position:fixed;
+top:20px;
+right:20px;
+padding:10px 15px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4b91;
+font-weight:bold;
+cursor:pointer;
+z-index:1000;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="happy-birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">
+🎵 Music
+</button>
+
+<div id="countdownScreen">
+<h1>🎂 Hoorain's Birthday Countdown ❤️</h1>
+
+<div id="countdown">
+Loading...
+</div>
+
+<div class="lock-msg">
+Surprise will unlock on 29 June 2026 🎁
+</div>
+</div>
+
+<div id="mainSite">
+
+<div class="hearts" id="hearts"></div>
+
+<div class="intro" id="intro">
+<h1>Hey Hoorain Malik ❤️</h1>
+
+<p>
+I have prepared something special for you.
+A little journey of memories, smiles and happiness and Allah protect you always.
+</p>
+
+<button class="start-btn" onclick="startJourney()">
+Start Surprise ✨
+</button>
+</div>
+
+<div id="sliderSection">
+
+<div class="slide active">
+<img src="./pic 1.jpg">
+<h2>Beautiful Memory ❤️</h2>
+</div>
+
+<div class="slide">
+<img src="./pic 2.jpg">
+<h2>Another Beautiful Moment ❤️</h2>
+</div>
+
+<div class="slide">
+<img src="./pic 3.jpg">
+<h2>Yet Another Special Moment ❤️</h2>
+</div>
+
+<div class="slide">
+<img src="./pic 4.jpg">
+<h2>More Beautiful Sister ❤️</h2>
+</div>
+
+<div class="slide">
+<img src="./pic 5.jpg">
+<h2>Special Moments Together ❤️</h2>
+</div>
+
+<div class="slide">
+<img src="./pic 6.jpg">
+<h2>Another Amazing Memory ❤️</h2>
+</div>
+
+<div class="slide">
+<img src="./pic 7.jpg">
+<h2>So Many Reasons to Smile ❤️</h2>
+</div>
+
+<div class="slide">
+<img src="./pic 8.jpg">
+<h2>Another Wonderful Memory ❤️</h2>
+</div>
+
+<div class="slide">
+<img src="./pic 9.jpg">
+<h2>🎁 Special Gift Ahead...</h2>
+</div>
+
+<button class="next-btn" onclick="nextSlide()">
+Next ❤️
+</button>
+
+</div>
+
+<div id="giftSection">
+
+<div class="gift-box" onclick="openGift()">
+🎁
+</div>
+
+<div class="gift-text">
+Tap The Gift To Open ❤️
+</div>
+
+</div>
+
+<div id="wishSection">
+
+<h1>
+🎂 Happy Birthday
+<br>
+Hoorain Malik ❤️
+</h1>
+
+<div id="wishMessage"></div>
+
+<div class="credit">
+Made with ❤️ by Ahmed
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+const unlockDate = new Date("June 29, 2026 12:00:00 AM");
+
+const countdownEl = document.getElementById("countdown");
+const countdownScreen = document.getElementById("countdownScreen");
+const mainSite = document.getElementById("mainSite");
+
+function updateCountdown() {
+    const now = new Date();
+    const diff = unlockDate - now;
+
+    if (diff <= 0) {
+       
+        countdownScreen.style.display = "none";
+        mainSite.style.display = "block";
+        startHearts();
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    countdownEl.innerHTML = `
+        ${days} Days<br>
+        ${hours} Hours<br>
+        ${minutes} Minutes<br>
+        ${seconds} Seconds
+    `;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+
+function startJourney() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("sliderSection").style.display = "flex";
+}
+
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function nextSlide() {
+    slides[currentSlide].classList.remove("active");
+    currentSlide++;
+
+    if (currentSlide < slides.length) {
+        slides[currentSlide].classList.add("active");
+    } else {
+        document.getElementById("sliderSection").style.display = "none";
+        document.getElementById("giftSection").style.display = "flex";
+    }
+}
+
+
+function openGift() {
+    document.getElementById("giftSection").style.display = "none";
+    document.getElementById("wishSection").style.display = "flex";
+
+    startTypeWriter();
+    startBalloons();
+    startConfetti();
+}
+
+
+const message = 
+"Today is your special day ❤️\\n" +
+"Wishing you endless happiness, success and smiles.\\n" +
+"You are truly amazing and deserve the world May Allah Protect You In Evil Eyes....\\n" +
+"Happy Birthday Hoorain Malik 🎂✨";
+
+let i = 0;
+
+function startTypeWriter() {
+    const el = document.getElementById("wishMessage");
+    el.innerHTML = "";
+
+    function type() {
+        if (i < message.length) {
+            el.innerHTML += message.charAt(i);
+            i++;
+            setTimeout(type, 40);
+        }
+    }
+    type();
+}
+
+
+
+function startHearts() {
+    const heartsContainer = document.getElementById("hearts");
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 10000);
+
+    }, 300);
+}
+
+
+function startBalloons() {
+    for (let i = 0; i < 20; i++) {
+        const balloon = document.createElement("div");
+        balloon.classList.add("balloon");
+
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.background = randomColor();
+        balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+        document.body.appendChild(balloon);
+
+        setTimeout(() => {
+            balloon.remove();
+        }, 10000);
+    }
+}
+
+
+
+function startConfetti() {
+    for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = randomColor();
+        confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 5000);
+    }
+}
+
+
+
+function toggleMusic() {
+    const music = document.getElementById("bgMusic");
+
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+
+
+
+function randomColor() {
+    const colors = ["#ff4b91", "#ffcc00", "#00f7ff", "#9dff00", "#ff6b6b", "#a66bff"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+</script>
+
+</body>
+</html>
+
